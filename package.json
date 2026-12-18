@@ -1,6 +1,6 @@
 {
   "name": "dsh-web-firecrawl",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Firecrawl search and fetch for DeepSeek Harness, with an API key form and automatic DeepSeek API fallback until credits reset.",
   "author": "Aarick",
   "license": "MIT",

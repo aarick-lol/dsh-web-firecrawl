@@ -47,7 +47,7 @@ Install and enable Aarick’s Firecrawl plugin in my DeepSeek Harness Web profil
 Use the source github:aarick-lol/dsh-web-firecrawl#main.
 In DeepSeek Harness, use plugin_manager with action install_bundle if available.
 Otherwise, run this on the DSH host: dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'
-Check that the bundle is enabled and follow the installer’s instructions if it requires a restart.
+Check that the bundle is enabled, then restart DSH if requested so the plugin’s credential form appears.
 Then direct me to Plugins → Firecrawl Web Search & Fetch to enter my API keys there. Do not ask for API keys in chat.
 ```
 
@@ -56,6 +56,7 @@ Then direct me to Plugins → Firecrawl Web Search & Fetch to enter my API keys 
 1. In DeepSeek Harness, open **Plugins → Add plugin**.
 2. Paste the GitHub install spec below. You can also paste `https://github.com/aarick-lol/dsh-web-firecrawl`.
 3. Click **Install**, then enable the bundle if prompted.
+4. **Restart DSH or fully reload the page.** New bundles contribute their settings form through a client module that DSH loads at startup; until then the plugin page may show only this description without the API key form.
 
 ```text
 github:aarick-lol/dsh-web-firecrawl#main
@@ -69,7 +70,7 @@ The bare name `dsh-web-firecrawl` resolves to another publisher’s package on n
 dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'
 ```
 
-The command registers the bundle in the `web` profile. Restart DSH if the installer requests it.
+The command registers the bundle in the `web` profile. Restart DSH after installing (or fully reload the page after enabling) so the plugin’s client settings form is loaded.
 
 To install a local checkout, clone into the DSH home outside any agent-writable workspace and link that directory.
 
@@ -84,6 +85,8 @@ dsh plugin --profile web add "link:$dsh_plugin_dir"
 Open **Plugins → Firecrawl Web Search & Fetch**. Enter your **Firecrawl API key** and click **Save key**. If your DSH installation already has `DEEPSEEK_API_KEY` configured, the plugin uses it for fallback. Otherwise, add your **DeepSeek API key** in the same panel to enable fallback.
 
 DSH saves the keys in its managed credential store (`$DSH_HOME/.credentials.yaml`) and applies them immediately. The panel shows whether each key is configured and leaves the input empty when reopened. Run `firecrawl_status` to verify which backend the plugin will use.
+
+> If the plugin detail page shows the **Credentials** section text but no **Firecrawl API key** / **DeepSeek API key** inputs, you are viewing a page loaded before the bundle’s client module was registered. Restart `dsh` (or restart the container running DSH) and reopen **Plugins → Firecrawl Web Search & Fetch**.
 
 <details>
 <summary>Configure keys on the host</summary>

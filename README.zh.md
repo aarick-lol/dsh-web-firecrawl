@@ -47,7 +47,7 @@ API Key 表单已在 DeepSeek Harness `0.2.2-rc.5` 上验证。
 安装来源为 github:aarick-lol/dsh-web-firecrawl#main。
 如果你在 DeepSeek Harness 内且有 plugin_manager 工具，请使用 install_bundle 操作。
 否则请在运行 DSH 的主机或容器上执行 dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'。
-确认插件已启用，如果安装器提示需要重启，请按提示处理。
+确认插件已启用，然后重启 DSH（若安装器提示需要重启），让插件的凭据表单加载出来。
 安装完成后，告诉我到「插件 → Firecrawl 网页搜索与抓取」填写 API Key。请勿在对话中索取密钥。
 ```
 
@@ -56,6 +56,7 @@ API Key 表单已在 DeepSeek Harness `0.2.2-rc.5` 上验证。
 1. 在 DeepSeek Harness 打开 **插件 → 添加插件**。
 2. 粘贴下面的 GitHub 安装地址。也可以直接粘贴 `https://github.com/aarick-lol/dsh-web-firecrawl`。
 3. 点击 **安装**，按页面提示启用插件。
+4. **重启 DSH 或完整刷新页面。** 新插件的设置表单由 DSH 启动时加载的前端模块提供；未重启前，插件详情页可能只显示说明文档，看不到 API Key 输入框。
 
 ```text
 github:aarick-lol/dsh-web-firecrawl#main
@@ -69,7 +70,7 @@ github:aarick-lol/dsh-web-firecrawl#main
 dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'
 ```
 
-该命令会把插件注册到 `web` profile。若安装器提示需要重启，请重启 DSH。
+该命令会把插件注册到 `web` profile。安装完成后请重启 DSH（或在启用后完整刷新页面），以便加载插件的设置表单。
 
 也可以将仓库克隆到 DSH 主目录下，再链接该目录。请选择 Agent 工作区之外的位置。
 
@@ -84,6 +85,8 @@ dsh plugin --profile web add "link:$dsh_plugin_dir"
 打开 **插件 → Firecrawl 网页搜索与抓取**，在 **Firecrawl API Key** 下填入密钥并点击 **保存密钥**。如果 DSH 已配置 `DEEPSEEK_API_KEY`，插件会复用它作为回退凭据。否则，请在同一页面填写 **DeepSeek API Key** 以启用回退。
 
 密钥由 DSH 写入自己的凭据库（`$DSH_HOME/.credentials.yaml`），保存后即时生效。重新打开页面时，输入框为空，页面会显示密钥是否已配置。可调用 `firecrawl_status` 确认当前路由。
+
+> 如果插件详情页只显示「凭据配置」说明文字，但没有 **Firecrawl API Key** / **DeepSeek API Key** 输入框，说明当前页面是在插件前端模块注册之前加载的旧页面。请重启 `dsh`（或重启运行 DSH 的容器）后重新打开 **插件 → Firecrawl 网页搜索与抓取**。
 
 <details>
 <summary>在主机上配置密钥</summary>

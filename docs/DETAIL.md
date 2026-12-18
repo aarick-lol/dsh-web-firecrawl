@@ -25,7 +25,9 @@ In DSH, `ctx.web` chooses one provider per call and never retries a second provi
 
 ## Credentials
 
-Enter your **Firecrawl API key** below and click **Save key**. If `DEEPSEEK_API_KEY` is already configured, the plugin uses it for fallback. Otherwise, add your **DeepSeek API key** in the same form.
+Enter your **Firecrawl API key** in the form below and click **Save key**. If `DEEPSEEK_API_KEY` is already configured, the plugin uses it for fallback. Otherwise, add your **DeepSeek API key** in the same form.
+
+If the form does not appear after installing or enabling this plugin, restart DSH (or restart the DSH container) and reopen this page — the settings form is provided by a client module that DSH loads at startup.
 
 DSH saves the keys in its credential store and applies them immediately. You can also supply keys through the launch environment.
 

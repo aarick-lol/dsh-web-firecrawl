@@ -36,9 +36,59 @@
 
 ## 安装步骤
 
-### 1. 配置凭据
+API Key 表单已在 DeepSeek Harness `0.2.2-rc.5` 上验证。
 
-在 `$DSH_HOME/.credentials.yaml`（`chmod 600`，支持热重载免重启）的 `refs:` 下添加 `FIRECRAWL_API_KEY`（以及用于回退的 `DEEPSEEK_API_KEY`）：
+### 交给 Agent 安装（推荐）
+
+将下面这段 Prompt 复制给 DeepSeek Harness，或交给能访问 DSH 所在主机或容器的其他 Agent。
+
+```text
+请在我的 DeepSeek Harness Web profile 里安装并启用 Aarick 的 Firecrawl 插件。
+安装来源为 github:aarick-lol/dsh-web-firecrawl#main。
+如果你在 DeepSeek Harness 内且有 plugin_manager 工具，请使用 install_bundle 操作。
+否则请在运行 DSH 的主机或容器上执行 dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'。
+确认插件已启用，如果安装器提示需要重启，请按提示处理。
+安装完成后，告诉我到「插件 → Firecrawl 网页搜索与抓取」填写 API Key。请勿在对话中索取密钥。
+```
+
+### 从插件页安装
+
+1. 在 DeepSeek Harness 打开 **插件 → 添加插件**。
+2. 粘贴下面的 GitHub 安装地址。也可以直接粘贴 `https://github.com/aarick-lol/dsh-web-firecrawl`。
+3. 点击 **安装**，按页面提示启用插件。
+
+```text
+github:aarick-lol/dsh-web-firecrawl#main
+```
+
+仅输入 `dsh-web-firecrawl` 会解析到 npm 上另一位作者的同名包。安装 Aarick 的版本请使用上面的 GitHub 地址。
+
+### 从终端安装
+
+```sh
+dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'
+```
+
+该命令会把插件注册到 `web` profile。若安装器提示需要重启，请重启 DSH。
+
+也可以将仓库克隆到 DSH 主目录下，再链接该目录。请选择 Agent 工作区之外的位置。
+
+```sh
+dsh_plugin_dir="${DSH_HOME:-$HOME/.dsh}/local-plugins/web-firecrawl"
+git clone https://github.com/aarick-lol/dsh-web-firecrawl.git "$dsh_plugin_dir"
+dsh plugin --profile web add "link:$dsh_plugin_dir"
+```
+
+### 填写 API Key
+
+打开 **插件 → Firecrawl 网页搜索与抓取**，在 **Firecrawl API Key** 下填入密钥并点击 **保存密钥**。如果 DSH 已配置 `DEEPSEEK_API_KEY`，插件会复用它作为回退凭据。否则，请在同一页面填写 **DeepSeek API Key** 以启用回退。
+
+密钥由 DSH 写入自己的凭据库（`$DSH_HOME/.credentials.yaml`），保存后即时生效。重新打开页面时，输入框为空，页面会显示密钥是否已配置。可调用 `firecrawl_status` 确认当前路由。
+
+<details>
+<summary>在主机上配置密钥</summary>
+
+对于无界面部署或自定义凭据引用，请在 `$DSH_HOME/.credentials.yaml`（`chmod 600`）的 `refs:` 下设置对应的密钥。插件页表单使用下面的默认引用名。
 
 ```yaml
 version: 1
@@ -47,50 +97,9 @@ refs:
   DEEPSEEK_API_KEY: sk-你的DeepSeek密钥
 ```
 
-> 也可通过 `$DSH_HOME/.env` 或进程环境变量提供，作为凭据库的后备层。
+启动环境和 `$DSH_HOME/.env` 也可以提供这些凭据。
 
-### 2. 安装插件包
-
-**方式 A — DSH 网页端直接安装（推荐）**
-
-打开 DeepSeek Harness 的 **插件 → 添加插件**，输入：
-
-```text
-github:aarick-lol/dsh-web-firecrawl#main
-```
-
-**方式 B — DSH CLI 安装**
-
-```sh
-dsh plugin --profile web add "github:aarick-lol/dsh-web-firecrawl#main"
-```
-
-确认 `$DSH_HOME/profiles/web/package.json` 的 `dsh.profile.bundles` 中包含 `"dsh-web-firecrawl"`，然后重启 DSH：
-
-```json
-{
-  "dsh": {
-    "profile": {
-      "bundles": [
-        "@deepseek-ai/dsh-base",
-        "@deepseek-ai/dsh-web-app",
-        "dsh-web-firecrawl"
-      ]
-    }
-  }
-}
-```
-
-**方式 C — 本地目录链接安装**
-
-将仓库克隆到 Agent 沙箱不可写的目录（例如 `$DSH_HOME/local-plugins/web-firecrawl`），然后链接安装：
-
-```sh
-git clone https://github.com/aarick-lol/dsh-web-firecrawl.git "$DSH_HOME/local-plugins/web-firecrawl"
-dsh plugin --profile web add "link:$DSH_HOME/local-plugins/web-firecrawl"
-```
-
-> **安全提示**：切勿将可执行的 Host 插件目录放在 Agent 可写的工作区（如 `/workspace`）内，请统一存放在 `$DSH_HOME/local-plugins/`。
+</details>
 
 ---
 

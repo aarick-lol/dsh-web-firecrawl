@@ -32,7 +32,7 @@ export const PROVIDER_DESCRIPTION = {
   de: 'Zuerst Firecrawl /v2 (Suche und Abruf); bei erschöpften Credits automatisch DeepSeek Search/Fetch bis zum Zurücksetzen des Firecrawl-Abrechnungszeitraums.',
 };
 
-export const USER_AGENT = 'dsh-web-firecrawl/1.0.0 (+https://github.com/aarick-lol/dsh-web-firecrawl)';
+export const USER_AGENT = 'dsh-web-firecrawl/1.1.0 (+https://github.com/aarick-lol/dsh-web-firecrawl)';
 const DEEPSEEK_USER_AGENT = 'deepseek-harness/0.0.1';
 
 /** Longest `ori_question` accepted by DeepSeek Search API, in Unicode code points. */

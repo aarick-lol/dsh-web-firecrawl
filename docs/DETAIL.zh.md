@@ -23,10 +23,9 @@
 
 ## 凭据配置
 
-密钥按需从 DSH 凭据库（`$DSH_HOME/.credentials.yaml`，支持热加载免重启）或环境变量读取，本插件不保存、不打印任何密钥值：
+在下方填写 **Firecrawl API Key**，然后点击 **保存密钥**。如果已配置 `DEEPSEEK_API_KEY`，插件会复用它作为回退凭据。否则，请在同一页面填写 **DeepSeek API Key**。
 
-- `FIRECRAWL_API_KEY`：Firecrawl API Key（`fc-...`）
-- `DEEPSEEK_API_KEY`：DeepSeek 官方回退 API Key（内置 5 QPS 限流、禁止重定向泄密、附带 `ori_question`）
+DSH 会将密钥保存到自己的凭据库，保存后即时生效。也可以通过启动环境提供密钥。
 
 ## 状态自检与切换
 

@@ -25,10 +25,9 @@ In DSH, `ctx.web` chooses one provider per call and never retries a second provi
 
 ## Credentials
 
-Credentials are read on demand from DSH's credential store (`$DSH_HOME/.credentials.yaml`) or launch environment — never stored or logged by this plugin:
+Enter your **Firecrawl API key** below and click **Save key**. If `DEEPSEEK_API_KEY` is already configured, the plugin uses it for fallback. Otherwise, add your **DeepSeek API key** in the same form.
 
-- `FIRECRAWL_API_KEY`: your Firecrawl `fc-...` API key.
-- `DEEPSEEK_API_KEY`: used for automatic fallback (5 QPS rate-limited, `redirect: 'error'`, sends `ori_question`).
+DSH saves the keys in its credential store and applies them immediately. You can also supply keys through the launch environment.
 
 ## Diagnostics & switching back
 

@@ -1,7 +1,7 @@
 {
   "name": "dsh-web-firecrawl",
-  "version": "1.0.0",
-  "description": "Firecrawl-backed web_search and web_fetch providers for DeepSeek Harness (ctx.web), with persistent billing-cycle credit reset awareness and automatic DeepSeek Search/Fetch API fallback.",
+  "version": "1.1.0",
+  "description": "Firecrawl search and fetch for DeepSeek Harness, with an API key form and automatic DeepSeek API fallback until credits reset.",
   "author": "Aarick",
   "license": "MIT",
   "homepage": "https://github.com/aarick-lol/dsh-web-firecrawl#readme",
@@ -22,6 +22,7 @@
   },
   "exports": {
     ".": "./index.js",
+    "./client": "./client.js",
     "./provider": "./provider.mjs",
     "./state-store": "./state-store.mjs",
     "./package.json": "./package.json",
@@ -32,10 +33,19 @@
     "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-api-remotes"
+      ]
     }
   },
   "files": [
     "index.js",
+    "client.js",
     "provider.mjs",
     "state-store.mjs",
     "cordis.patch.yml",
@@ -48,7 +58,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "check": "node --check index.js && node --check provider.mjs && node --check state-store.mjs",
+    "check": "node --check index.js && node --check client.js && node --check provider.mjs && node --check state-store.mjs",
     "test": "node --test test/provider.test.mjs"
   },
   "keywords": [

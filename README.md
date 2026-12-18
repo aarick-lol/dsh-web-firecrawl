@@ -36,9 +36,59 @@ A zero-dependency community plugin bundle built for [DeepSeek Harness](https://g
 
 ## Installation
 
-### 1. Configure credentials
+The API key form has been tested with DeepSeek Harness `0.2.2-rc.5`.
 
-Add `FIRECRAWL_API_KEY` (and `DEEPSEEK_API_KEY` for fallback) under `refs:` in `$DSH_HOME/.credentials.yaml` (`chmod 600`, hot-reloaded without restarting DSH):
+### Install with an agent (recommended)
+
+Copy this prompt into DeepSeek Harness or another agent with access to the machine or container running DSH.
+
+```text
+Install and enable Aarick’s Firecrawl plugin in my DeepSeek Harness Web profile.
+Use the source github:aarick-lol/dsh-web-firecrawl#main.
+In DeepSeek Harness, use plugin_manager with action install_bundle if available.
+Otherwise, run this on the DSH host: dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'
+Check that the bundle is enabled and follow the installer’s instructions if it requires a restart.
+Then direct me to Plugins → Firecrawl Web Search & Fetch to enter my API keys there. Do not ask for API keys in chat.
+```
+
+### Install from the Plugins page
+
+1. In DeepSeek Harness, open **Plugins → Add plugin**.
+2. Paste the GitHub install spec below. You can also paste `https://github.com/aarick-lol/dsh-web-firecrawl`.
+3. Click **Install**, then enable the bundle if prompted.
+
+```text
+github:aarick-lol/dsh-web-firecrawl#main
+```
+
+The bare name `dsh-web-firecrawl` resolves to another publisher’s package on npm. Use the GitHub source above for Aarick’s bundle.
+
+### Install from the terminal
+
+```sh
+dsh plugin --profile web add 'github:aarick-lol/dsh-web-firecrawl#main'
+```
+
+The command registers the bundle in the `web` profile. Restart DSH if the installer requests it.
+
+To install a local checkout, clone into the DSH home outside any agent-writable workspace and link that directory.
+
+```sh
+dsh_plugin_dir="${DSH_HOME:-$HOME/.dsh}/local-plugins/web-firecrawl"
+git clone https://github.com/aarick-lol/dsh-web-firecrawl.git "$dsh_plugin_dir"
+dsh plugin --profile web add "link:$dsh_plugin_dir"
+```
+
+### Set your API keys
+
+Open **Plugins → Firecrawl Web Search & Fetch**. Enter your **Firecrawl API key** and click **Save key**. If your DSH installation already has `DEEPSEEK_API_KEY` configured, the plugin uses it for fallback. Otherwise, add your **DeepSeek API key** in the same panel to enable fallback.
+
+DSH saves the keys in its managed credential store (`$DSH_HOME/.credentials.yaml`) and applies them immediately. The panel shows whether each key is configured and leaves the input empty when reopened. Run `firecrawl_status` to verify which backend the plugin will use.
+
+<details>
+<summary>Configure keys on the host</summary>
+
+On headless installations or when using custom credential references, set the corresponding keys under `refs:` in `$DSH_HOME/.credentials.yaml` (`chmod 600`). The form uses the default reference names below.
 
 ```yaml
 version: 1
@@ -47,50 +97,9 @@ refs:
   DEEPSEEK_API_KEY: sk-your-deepseek-key
 ```
 
-> `$DSH_HOME/.env` and process environment variables also work as fallbacks.
+The launch environment and `$DSH_HOME/.env` also work as credential sources.
 
-### 2. Install the plugin bundle
-
-**Option A — DSH Web UI (recommended)**
-
-Open **Plugins → Add plugin** in DeepSeek Harness and enter:
-
-```text
-github:aarick-lol/dsh-web-firecrawl#main
-```
-
-**Option B — DSH CLI**
-
-```sh
-dsh plugin --profile web add "github:aarick-lol/dsh-web-firecrawl#main"
-```
-
-Then ensure `"dsh-web-firecrawl"` is listed under `dsh.profile.bundles` in `$DSH_HOME/profiles/web/package.json` and restart DSH:
-
-```json
-{
-  "dsh": {
-    "profile": {
-      "bundles": [
-        "@deepseek-ai/dsh-base",
-        "@deepseek-ai/dsh-web-app",
-        "dsh-web-firecrawl"
-      ]
-    }
-  }
-}
-```
-
-**Option C — Local checkout**
-
-Clone outside any agent-writable workspace directory (for example `$DSH_HOME/local-plugins/web-firecrawl`), then link it:
-
-```sh
-git clone https://github.com/aarick-lol/dsh-web-firecrawl.git "$DSH_HOME/local-plugins/web-firecrawl"
-dsh plugin --profile web add "link:$DSH_HOME/local-plugins/web-firecrawl"
-```
-
-> **Security note**: Never place executable Host plugin files inside an agent-writable workspace directory (such as `/workspace`). Keep local checkouts under `$DSH_HOME/local-plugins/`.
+</details>
 
 ---
 

@@ -586,7 +586,12 @@ describe('dsh-web-firecrawl rate limits, DeepSeek QPS pacing, ori_question, and 
     const { impl, calls } = makeStubFetch((call) => {
       if (call.url.includes('firecrawl')) {
         return new Promise((_resolve, reject) => {
-          call.signal.addEventListener('abort', () => reject(new DOMException('Timeout', 'AbortError')), { once: true });
+          // A real socket keeps Node alive while the provider's timeout is unref'ed.
+          const requestDeadline = setTimeout(() => reject(new Error('The stub request was never aborted')), 1_000);
+          call.signal.addEventListener('abort', () => {
+            clearTimeout(requestDeadline);
+            reject(new DOMException('Timeout', 'AbortError'));
+          }, { once: true });
         });
       }
       return DEEPSEEK_FETCH_OK;
@@ -602,6 +607,7 @@ describe('dsh-web-firecrawl rate limits, DeepSeek QPS pacing, ori_question, and 
 
     const page = await provider.fetch.fetch({ url: 'https://slow.example' });
     assert.equal(calls.length, 2);
+    assert.equal(calls[0].signal.aborted, true);
     assert.equal(page.body.content, '# DeepSeek Page\n\nfallback markdown');
     assert.equal(provider.status().counts.failures, 1);
     assert.equal(provider.status().counts.fallbacks, 1);

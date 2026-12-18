@@ -1,0 +1,15 @@
+# Bundle patch layer for dsh-web-firecrawl.
+#
+# Sets the default web seam selection to "firecrawl" at the bundle layer.
+# Because a profile's own cordis.patch.yml is applied AFTER every bundle layer,
+# choosing another provider in Plugins > Built-in plugin settings > Web search
+# and fetch always overrides these defaults cleanly and survives restarts.
+- id: web
+  name: '@deepseek-ai/dsh-web'
+  config:
+    searchProvider: firecrawl
+    fetchProvider: firecrawl
+
+- insert:
+    - id: web-firecrawl
+      name: 'dsh-web-firecrawl'

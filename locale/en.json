@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Firecrawl Web Search & Fetch",
+    "description": "Firecrawl /v2 search and Markdown fetch for DeepSeek Harness with persistent billing-cycle credit reset awareness and automatic DeepSeek Search/Fetch API fallback.",
+    "detail": "docs/DETAIL.md"
+  }
+}

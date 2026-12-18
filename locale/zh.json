@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Firecrawl 网页搜索与抓取",
+    "description": "优先使用 Firecrawl /v2 搜索与 Markdown 抓取；额度耗尽后按账期持久化切换至 DeepSeek 官方搜索/抓取 API，账期重置并确认余额恢复后自动切回。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
